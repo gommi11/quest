@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>가현님의 재택회사 정복 퀘스트 🎮</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#3a2e57; --mut:#8a7fb0; --card:#ffffff;
+    --mint:#bdefd9; --mint-d:#0f7d5a;
+    --lav:#d9d2ff; --lav-d:#5a4bbd;
+    --pink:#ffd0e2; --pink-d:#c2456f;
+    --gold:#ffe2a3; --gold-d:#a86b07;
+    --blue:#cfe6ff; --blue-d:#1f6fc0;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:'Jua',system-ui,sans-serif; color:var(--ink);
+    background:linear-gradient(160deg,#fef0f7 0%,#eef0ff 45%,#e6fbf2 100%);
+    background-attachment:fixed; min-height:100vh;
+    padding:16px; max-width:440px; margin:0 auto; line-height:1.55;
+  }
+  .pixel{font-family:'Press Start 2P',monospace; line-height:1.6;}
+  .card{background:var(--card); border-radius:20px; padding:16px 18px; margin-bottom:14px;
+    box-shadow:0 6px 0 rgba(180,160,220,.25); border:3px solid #fff;}
+  .tag{display:inline-block; font-size:12px; padding:4px 12px; border-radius:999px; font-family:'Jua';}
+  h1{font-size:16px; text-align:center; margin:6px 0 2px;}
+  .sub{text-align:center; color:var(--mut); font-size:13px; margin-bottom:16px;}
+  .bar{height:14px; background:#ece6ff; border-radius:999px; overflow:hidden; border:2px solid #fff;}
+  .fill{height:100%; width:0; background:linear-gradient(90deg,#a78bff,#7ad0ff); border-radius:999px;
+    transition:width 1.6s cubic-bezier(.2,.9,.2,1);}
+  .mission{display:flex; align-items:center; gap:10px; background:#f7f4ff; border-radius:14px; padding:11px 13px; margin:8px 0;}
+  .mission.boss{background:var(--gold); }
+  .mission .ico{font-size:20px}
+  .mission .xp{margin-left:auto; font-size:12px; color:var(--lav-d); white-space:nowrap}
+  .two{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+  .mini{border-radius:14px; padding:12px; font-size:13px}
+  .float{display:inline-block; animation:bob 2.2s ease-in-out infinite}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+  .pop{animation:pop .5s ease both}
+  @keyframes pop{0%{transform:scale(.8);opacity:0}100%{transform:scale(1);opacity:1}}
+  details{background:#faf8ff;border-radius:14px;padding:10px 14px;margin:8px 0;border:2px solid #fff}
+  summary{cursor:pointer;font-size:14px;color:var(--lav-d)}
+  details p{font-size:13px;color:#5b5275;margin-top:8px;line-height:1.7}
+  .copybox{background:#fff8fb;border:2px dashed var(--pink);border-radius:12px;padding:10px;margin-top:8px;font-size:12.5px;color:#5b5275;line-height:1.6;font-family:system-ui}
+  .day{display:flex;align-items:center;gap:8px;font-size:13px;padding:8px 10px;border-radius:12px;margin:6px 0;background:#f4f1ff}
+  .day.now{background:var(--pink); color:var(--pink-d); font-weight:bold}
+  .day.done{opacity:.65}
+  .q{font-size:13.5px;color:#5b5275;line-height:1.9}
+  .footer{text-align:center;font-size:12px;color:var(--mut);margin:18px 0 6px}
+</style>
+</head>
+<body>
+
+  <div class="pixel" style="text-align:center;font-size:11px;color:var(--lav-d);margin-bottom:6px">★ WORK-FROM-ANYWHERE ★</div>
+  <h1>재택회사 정복 퀘스트 <span class="float">🎮</span></h1>
+  <div class="sub">박가현 · 금요일 중국여행 전까지 5일 클리어!</div>
+
+  <div class="card pop">
+    <div style="display:flex;align-items:center;gap:12px">
+      <div style="width:46px;height:46px;border-radius:50%;background:var(--lav);display:flex;align-items:center;justify-content:center;font-size:22px">🦸‍♀️</div>
+      <div style="flex:1">
+        <div style="font-size:15px">박가현 · 9년차 그로스</div>
+        <div style="font-size:12px;color:var(--mut)">Lv.2 Striker ⚡</div>
+      </div>
+      <div style="text-align:right">
+        <div class="pixel" style="font-size:16px;color:var(--lav-d)">70</div>
+        <div style="font-size:11px;color:var(--mut)">오늘 XP</div>
+      </div>
+    </div>
+    <div class="bar" style="margin-top:12px"><div class="fill" id="xp"></div></div>
+    <div style="font-size:11px;color:var(--mut);margin-top:5px">DAY 2 진행도 · 3/4 미션 완료</div>
+  </div>
+
+  <div style="margin:4px 0 8px"><span class="tag" style="background:var(--pink);color:var(--pink-d)">DAY 2 · 한국어 보스전</span></div>
+
+  <div class="card" style="border:3px solid var(--mint)">
+    <div style="display:flex;align-items:center;gap:10px">
+      <span class="float" style="font-size:26px">🎵</span>
+      <div>
+        <div style="font-size:16px">BOSS · Spotify BD APAC</div>
+        <div style="font-size:12.5px;color:var(--mut)">Premium 유통 제휴 협상·확장 · 서울/싱가포르</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div style="font-size:14px;margin-bottom:4px">📜 오늘의 미션</div>
+    <div class="mission"><span class="ico">✅</span><span>JD 정독 → 받은JD 저장</span><span class="xp">+15</span></div>
+    <div class="mission"><span class="ico">✅</span><span>갭표(gap.md) 작성</span><span class="xp">+25</span></div>
+    <div class="mission"><span class="ico">✅</span><span>Spotify BD 맞춤 이력서</span><span class="xp">+30</span></div>
+    <div class="mission boss"><span class="ico">👑</span><span style="color:var(--gold-d)"><b>BOSS: 지원 완료 (퇴근 후!)</b></span><span class="xp" style="color:var(--gold-d)">+50</span></div>
+  </div>
+
+  <div class="two">
+    <div class="mini" style="background:var(--mint)">
+      <div style="color:var(--mint-d);margin-bottom:4px">⚔️ 내 무기</div>
+      <div style="color:#0a5a40;font-family:system-ui;font-size:12.5px;line-height:1.6">10+ 플랫폼 제휴 · 임원 월간보고 · 매출 0→40% · GA4·SQL · 한국어 native</div>
+    </div>
+    <div class="mini" style="background:var(--gold)">
+      <div style="color:var(--gold-d);margin-bottom:4px">🛡️ 보스 약점대비</div>
+      <div style="color:#7a4e05;font-family:system-ui;font-size:12.5px;line-height:1.6">통신·결제 제휴 · 정식 계약협상 · 영어 fluency · APAC</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <div style="font-size:14px;margin-bottom:6px">💬 보스전 전에 답해줄 4개</div>
+    <div class="q">
+      1️⃣ 정식 <b>계약 협상</b>(단가·수수료·독점) 해봤나요?<br>
+      2️⃣ 통신·결제·멤버십 등 <b>이종업종 제휴</b>?<br>
+      3️⃣ 한국 외 <b>APAC</b> 경험 / 영어 협상 자신감?<br>
+      4️⃣ <b>APAC 출장</b> 가능?
+    </div>
+  </div>
+
+  <div class="card">
+    <div style="font-size:14px;margin-bottom:6px">💼 내 직무 Summary (탭해서 복사)</div>
+
+    <details open><summary>🗣️ Spotify · BD APAC</summary>
+      <div class="copybox">E-commerce and digital-growth professional with 9 years building and scaling platform partnerships across 10+ major marketplaces (Naver, Kakao, Musinsa, 29CM). Skilled at structuring co-marketing and commercial deals end to end — from negotiation to launch — while managing channel economics and cross-functional execution (teams of up to 8 plus agencies). Korean native with business-level English and deep Korea-market insight; a data-driven operator (GA4, SQL) who presents performance and forecasts directly to executives every month.</div>
+    </details>
+
+    <details><summary>🌐 Automattic · Product Marketer (Woo)</summary>
+      <div class="copybox">Product-minded e-commerce marketer with 9 years owning D2C / own-mall growth — launched a brand's direct channel and scaled it from 0% to 40% of revenue with three consecutive years of 120%+ YoY growth. Combines go-to-market, lifecycle/CRM, and merchandising to drive adoption and retention across the full customer journey, backed by hands-on data analysis (GA4, SQL). Comfortable working fully remote and async in English across time zones.</div>
+    </details>
+
+    <details><summary>🌐 Kraken · Performance Marketing</summary>
+      <div class="copybox">Performance marketer with 9 years running paid acquisition and lifecycle across Meta, Google, and Criteo — improving campaign ROAS to 222% and lifting repeat purchase +15% through funnel and segment optimization. Fluent in data (GA4, SQL) and able to turn consumer insight into measurable growth, with a D2C track record of scaling a direct channel from 0% to 40% of revenue. Remote-ready, English-proficient, and metrics-first.</div>
+    </details>
+
+    <details><summary>🌐 RevenueCat · Partnerships (Asia)</summary>
+      <div class="copybox">Partnerships and growth professional with 9 years sourcing, negotiating, and scaling relationships across 10+ platforms in Korea (Naver, Kakao, Musinsa, 29CM) — designing co-marketing, promotions, and joint launches that doubled product sell-through. Korean native with business-level English and strong Asia-market fluency, plus cross-border experience (Amazon US). A data-driven operator (GA4, SQL) who manages channel economics and cross-functional execution end to end.</div>
+    </details>
+
+    <details><summary>🗣️ Atlassian · CSM (Korean)</summary>
+      <div class="copybox">Customer-centric growth professional with 9 years owning the end-to-end customer journey — acquisition, conversion, and retention — including CRM programs that lifted repeat purchase +15%. Experienced leading cross-functional teams (up to 8) and presenting performance, strategy, and forecasts to executives on a monthly cadence — the same rhythm strategic accounts expect from QBRs and success plans. Korean native with business-level English, serving Korea-market customers with a consultative, data-driven (GA4, SQL) approach.</div>
+    </details>
+  </div>
+
+  <div class="card">
+    <div style="font-size:14px;margin-bottom:6px">🗺️ 5일 지도</div>
+    <div class="day done">🌙 DAY 1 · 출정 준비 <span style="margin-left:auto">✅</span></div>
+    <div class="day now">🗣️ DAY 2 · Spotify 보스전 <span style="margin-left:auto">진행중</span></div>
+    <div class="day">🌐 DAY 3 · Automattic 던전</div>
+    <div class="day">⚔️ DAY 4 · Kraken+RevenueCat 레이드</div>
+    <div class="day">🔥 DAY 5 · 콜드메일 5연발 → 출발 ✈️</div>
+  </div>
+
+  <div class="card" style="background:var(--lav);text-align:center;border:3px solid #fff">
+    <div class="float" style="font-size:30px">💪</div>
+    <div style="font-size:14.5px;color:var(--lav-d);margin-top:4px">미션 3개 클리어! 보스만 남았어요</div>
+    <div style="font-size:12.5px;color:#6a5db8;margin-top:4px;font-family:system-ui">퇴근하고 지원 버튼만 누르면 DAY 2 완료.<br>가현님은 이미 충분히 강해요. 천천히, 재밌게 🌷</div>
+  </div>
+
+  <div class="footer">made with 🩷 for 가현 · 2026.06.22</div>
+
+<script>
+  window.addEventListener('load',function(){ setTimeout(function(){ document.getElementById('xp').style.width='75%'; },300); });
+</script>
+</body>
+</html>
